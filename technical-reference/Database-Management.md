@@ -6,6 +6,19 @@
 
 The 3DQ database is stored in the `/config` directory inside the container, which is mapped to a directory on your host system (e.g., `~/3dq-data` or `./data`). The database file is named `3dq.sqlite`.
 
+### Database Initialization
+
+When 3DQ starts for the first time, it will automatically:
+1. Create a new SQLite database file if one doesn't exist
+2. Initialize the database schema with all required tables
+3. Set up any initial data or default settings
+
+### Database Configuration
+
+The application uses the following environment variables for database configuration:
+- `NODE_ENV`: Set to 'production' for production use
+- `CONFIG_DIR`: Directory where the database and configuration files are stored (defaults to '/config' in Docker)
+
 ## Database Backup
 
 Regular backups are essential to prevent data loss. Here's how to back up your 3DQ database:
@@ -85,18 +98,54 @@ docker start 3dq
 
 The application will automatically create a new database with default data when it starts.
 
+## Database Migrations
+
+3DQ uses a simple migration system to handle database schema updates. When the application starts, it checks the current database version and applies any pending migrations.
+
+### Migration Process
+
+1. The application checks the `version` key in the `settings` table to determine the current database version.
+2. If the database is new, it's created with the latest schema.
+3. If the database version is older than the current version, the appropriate migration scripts are run in order.
+4. After successful migration, the version number in the settings table is updated.
+
+### Migration History
+
+#### Version 1.1.0
+- Added `quantity` column to the quotes table (default value: 1)
+- Added `discount_percent` column to the quotes table
+- Updated calculations to support quantity and discount features
+
+#### Version 1.0.0
+- Initial database schema
+
 ## Database Schema
 
-The 3DQ database consists of several tables:
+The 3DQ database consists of several tables that store all application data. The schema is designed to be flexible and efficient for managing 3D printing quotes and related information.
 
 ### Settings Table
-Stores application settings as key-value pairs.
+Stores application settings as key-value pairs, including:
+- Application configuration
+- Tax rate
+- Company information
+- Integration settings (e.g., Spoolman URL)
 
 ### Filaments Table
-Stores information about filaments, including name, type, price, and color.
+Stores information about filaments, including:
+- Name
+- Type (PLA, ABS, PETG, etc.)
+- Price per kg
+- Color (stored as hex code)
+- Vendor information
 
 ### Printers Table
-Stores information about printers, including name, price, depreciation, and power usage.
+Stores information about printers, including:
+- Name and model
+- Purchase price
+- Service cost
+- Depreciation time (in hours)
+- Power usage (in watts)
+- Maintenance schedule
 
 ### Hardware Table
 Stores information about hardware components, including name and unit price.

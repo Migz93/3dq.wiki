@@ -32,3 +32,4 @@ For advanced users and developers:
 - [Tax Configuration](./technical-reference/Tax-Configuration.md) - Set up tax rules
 - [Customizing Branding](./technical-reference/Customizing-Branding.md) - Personalize your instance
 - [Troubleshooting](./technical-reference/Troubleshooting.md) - Solve common issues
+- [Technology Stack](./technical-reference/Technology-Stack.md) - Overview of the technologies used in 3DQ

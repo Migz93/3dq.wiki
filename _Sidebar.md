@@ -25,3 +25,4 @@
 - [Tax Configuration](technical-reference/Tax-Configuration)
 - [Customizing Branding](technical-reference/Customizing-Branding)
 - [Troubleshooting](technical-reference/Troubleshooting)
+- [Technology Stack](technical-reference/Technology-Stack)
