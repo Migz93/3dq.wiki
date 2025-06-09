@@ -5,7 +5,7 @@
 ## Getting Started
 
 New to 3DQ? Start here:
-- [Quick Start Guide](Quick-Start-Guide) - Get up and running in minutes
+- [Quick Start](Quick-Start) - Get up and running in minutes
 - [Installation](Installation) - Detailed setup instructions
 - [Security Recommendations](Security-Recommendations) - Keep your instance secure
 

@@ -1,9 +1,9 @@
 # 3D Printing Quoter Wiki
+- [Home](Home)
 
 ## Getting Started
-- [Home](Home)
 - [Installation](Installation)
-- [Quick Start Guide](Quick-Start-Guide)
+- [Quick Start](Quick-Start)
 - [Security Recommendations](Security-Recommendations)
 
 ## User Guide
