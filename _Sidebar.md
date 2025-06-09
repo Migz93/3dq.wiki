@@ -1,4 +1,4 @@
-# 3D Printing Quoter Wiki
+# 3DQ Wiki
 - [Home](Home)
 
 ## Getting Started
